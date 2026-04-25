@@ -18,6 +18,7 @@ public class OrderList {
 	private Integer Id;
 	private String skuName;
 	private Integer quantity;
+	private Double price;
 	@ManyToOne
 	@JoinColumn(name = "order_id", referencedColumnName = "id")
 	private Order order;

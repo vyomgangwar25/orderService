@@ -1,27 +1,32 @@
 package com.example.Order.controller;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
+import com.example.Order.dto.OrderDTO;
 import com.example.Order.entity.Order;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.DeleteMapping;
+import com.example.Order.service.OrderService;
 
 @RestController
 @RequestMapping("/order")
 public class OrderController {
+	
+	@Autowired
+	private OrderService orderService;
 
 	@PostMapping("/createOrder")
-	ResponseEntity<?> createorder(@RequestBody Order order) {
-		return ResponseEntity.ok(null);
+	ResponseEntity<?> createOrders(@RequestBody OrderDTO orders) {
+
+		return orderService.createOrders(orders);
 	}
 
 	@PutMapping("update/{id}")
-	ResponseEntity<?> updateOrder() {
-		return null;
+	ResponseEntity<?> updateOrder(@PathVariable  Integer id, @RequestBody OrderDTO orderDTO)
+	{
+
+			Order response=	orderService.updateOrders(id, orderDTO);
+			return  ResponseEntity.ok(response);
 	}
 
 	@DeleteMapping("delete/{id}")

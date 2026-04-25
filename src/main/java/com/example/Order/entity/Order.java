@@ -12,7 +12,7 @@ import jakarta.persistence.Table;
 import lombok.Data;
 
 @Entity
-@Table(name = "order")
+@Table(name = "orders")
 @Data
 public class Order {
 	@Id
@@ -20,6 +20,8 @@ public class Order {
 	private Integer id;
 	private String username;
 	private String phoneNo;
+	private  String address;
+
 	@OneToMany(mappedBy = "order", cascade = CascadeType.ALL)
 	private List<OrderList> orderlist;
 
